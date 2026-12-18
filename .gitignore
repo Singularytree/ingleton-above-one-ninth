@@ -1,0 +1,10 @@
+.verify-cache/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+proof/.lake/
+proof/lake-manifest.json
+*.aux
+*.out
+*.synctex.gz

@@ -1,0 +1,8 @@
+Linux x86_64 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+available CPUs 9
+$ python3 -B checks/regenerate.py (in .)
+constants 924
+Numbers regenerated and matched the proof source
+Rows regenerated and matched the proof source
+exit=0 wall_s=25.058 user_s=20.326 sys_s=1.121 peak_rss_KiB=15504

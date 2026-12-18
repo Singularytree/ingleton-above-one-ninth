@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite Singularitree, the title and the version of this research and Lean proof."
+type: software
+authors:
+  - name: "Singularitree"
+title: "An Ingleton violation above one ninth with an independent pair"
+version: "1.0.0"
+repository-code: "https://github.com/Singularytree/ingleton-above-one-ninth"
+keywords:
+  - Ingleton inequality
+  - entropy
+  - information theory
+  - finite fields
+  - Lean 4
+  - formal verification

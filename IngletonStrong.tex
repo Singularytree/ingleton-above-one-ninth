@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{142E44}
+\definecolor{teal}{HTML}{006858}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Singularitree},pdftitle={An Ingleton violation above one ninth with an independent pair}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy}SINGULARITREE\quad /\quad INFORMATION THEORY}
+\fancyhead[R]{\small\sffamily\color{teal}PREPRINT\quad /\quad v1.0.0}
+\fancyfoot[L]{\small\sffamily\color{navy}18 December 2026\quad /\quad Four finite random variables}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\hd}[2]{\par{\color{teal}\sffamily\bfseries #1}\par\vspace{2pt}{\color{navy}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{navy}\sffamily\large\bfseries #1}\par}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\linespread{1.08}
+\begin{document}
+{\color{teal}\sffamily\bfseries RESEARCH NOTE\quad /\quad FINITE ENTROPY INEQUALITIES\par}
+\vspace{6pt}
+{\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont An Ingleton violation above one ninth\\with an independent pair\par}
+\vspace{4pt}
+{\large\href{https://github.com/Singularytree}{Singularitree}}\quad\textcolor{teal}{\textbullet}\quad 18 December 2026\quad\textcolor{teal}{\textbullet}\quad v1.0.0
+
+\sub{Abstract}
+We prove that four finite random variables can violate Ingleton's inequality by more than one ninth of their joint entropy. All four variables are uniform on the same alphabet, and the last two are independent. We construct a dense set of differences using two linear maps, then cover the whole group by translates. This last step gives exact independence. We formalize the finite existence theorem in Lean~4.
+
+\sub{Theorem}
+Write $H$ for Shannon entropy in bits and concatenate variables to denote tuples. Set $I(A;B)=H(A)+H(B)-H(AB)$ and
+\[
+ I(A;B\mid C)=H(AC)+H(BC)-H(C)-H(ABC).
+\]
+We use the sign convention in which a positive value of the following expression gives a violation.
+\[
+ \V=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D).
+\]
+There exist a finite vector space $G=\F_{101}^m$ and four functions $A,B,C,D$ from the uniform sample space $G^2$ to $G$ such that $H(ABCD)>0$ and
+\[
+\boxed{\displaystyle \frac{\V}{H(ABCD)}>\alpha
+=\frac{11168443207188818871}{10^{20}}>\frac19.}
+\]
+Every variable is uniform. The map $(C,D)$ is a bijection onto $G^2$, so $C,D$ are independent and jointly determine $A,B$. We also have $A+B=C+D$ pointwise.
+
+\sub{Why independence matters}
+Here $I(C;D)=0$, so the entire violation comes from the gap between $I(A;B)$ and the two conditional informations. Even changing the coefficient of $I(C;D)$ to any finite real value leaves the score of this example unchanged.
+
+We prove existence without enumerating the enormous final distribution. The exact supremum over finite distributions remains open. The formal theorem is \file{Advance.finite\_strong} in \file{IngletonStrong.lean}.
+\newpage
+\hd{02\quad /\quad CERTIFICATE}{An inequality on 3,031 positive cells}
+Write $\ell=\log_2$, $\epsilon=10^{-20}$, $c=3-2\alpha$, $\beta=1-4\alpha$ and $F=\F_{101}$. For a cell $(d,i)\in F^2$ put $u=i$, $v=i-d$, $p=u+v$. The data consist of nonnegative integers $w_{di}$ and positive integer arrays $q_i,r_i$. Set
+\[
+ m_d=\sum_i w_{di},\qquad t=\sum_d m_d=10^{44}-1540,\qquad s=10^{44}+101 .
+\]
+We check that the two sums $\sum_i q_i=10^{44}+59$ and $\sum_i r_i=10^{44}+55$ are at most $s$. For each positive cell the following holds, with all logarithm arguments positive.
+\begin{align}
+ (2+2\alpha)\ell w_{di}+\beta\ell m_d+5\ell s+\epsilon
+ \ \le\ 2\ell q_u+2\ell q_v+\ell r_p+c\ell t . \tag{1}
+\end{align}
+
+\sub{The exact certificate}
+The numerical part of the proof consists of the definitions \file{c0} through \file{c923}, the lookup functions in the Numbers section of the Lean file and the Rows section which tests every cell. We include the full integer table through these definitions. For each of the 101 rows the proof evaluates every column, using residues $0,\ldots,100$ for the indices. The support has 3,031 cells out of 10,201. Zero cells require no logarithms. The routines \file{upProof} and \file{dnProof} establish upper and lower bounds $z/256^{10}$ for $\ell x$ by ten integer comparisons.
+
+For example, to establish an upper bound at depth $k+1$, check $y>0$, $x^{256}\le 2^j y$ and $z=256^k j+z'$. The inductive bound $256^k\ell y\le z'$ implies $256^{k+1}\ell x\le z$. The base case checks $x\le 2^z$. Reverse the inequalities for lower bounds. Apply upper bounds on the left of (1) and lower bounds on the right, clearing denominators by $10^{20}256^{10}$. All coefficients on the two sides are positive. Lean checks the inequalities, normalization and connection to (1).
+
+\sub{Search and cross-check}
+We chose the weights using a discretized bivariate Gaussian with scale $3$ and correlation $\alpha-1/2$. Only the resulting integers enter the theorem. We also read them directly from the Lean file and recompute (1) using a rational series for the logarithm. Its smallest certified lower bound on the residual, measured in natural logarithms after subtracting $\epsilon\ln 2$, exceeds $8.55\cdot10^{-21}$. The finite proof below uses only (1).
+
+\newpage
+\hd{03\quad /\quad COUNTING}{From a cell to a family of words}
+Let $n=2^{110}$. Give a length-$n$ word $x$ of cells the weight $W(x)=\prod_j w_{x_j}$. The sum of weights over all words equals $t^n$. Partition words by the multiplicities of all $101^2=10201$ symbols. There are at most $(n+1)^{10201}$ classes. We choose a class $T$ of maximum total weight. It is nonempty, and its words have the same weight $W>0$. Thus
+\[
+ n\ell t-\ell W\le\ell |T|+10201\ell(n+1). \tag{2}
+\]
+Every coordinate of every word in this class is a positive cell. We use this class because two words with the same symbol counts also have the same product weights under each coordinatewise projection. This lets us convert weighted sums into bounds on the sizes of images.
+
+\sub{Three images and one fibre}
+Read $u,v,p,d$ coordinatewise as maps $U,V,P,\Delta$ into $F^n$. For a set $R$ of words write
+\[
+  C_R=2\ell|U(R)|+2\ell|V(R)|+\ell|P(R)|.
+\]
+On $T$ the products $X=\prod_j q_{u_j}$, $Y=\prod_j q_{v_j}$, $Z=\prod_j r_{p_j}$ and $M=\prod_j m_{d_j}$ are constant, since symbol counts agree. Every distinct word in $U(T)$ has product weight $X$ and the sum over all output words is at most $s^n$. The same argument for $V,P$ gives
+\[
+ C_T\le5n\ell s-2\ell X-2\ell Y-\ell Z .
+\]
+Let $b$ be the largest size of a fibre of $\Delta$ in $T$. For a value realizing this maximum, the sum of weights over \emph{all} words with this difference equals $M$ by the product rule. Consequently $bW\le M$.
+
+\sub{The available margin}
+Sum (1) along a word in $T$. Combining the preceding bounds, using $\beta>0$ and $2+2\alpha+\beta=c$, yields
+\[
+ C_T+\beta\ell b\le c(n\ell t-\ell W)-n\epsilon .
+\]
+Since $\ell(n+1)\le111$, $c<3$ and $2^{110}>10^{20}(3\cdot10201\cdot111+1000)$, (2) implies
+\[
+ C_T+\beta\ell b+1000<c\ell|T|. \tag{3}
+\]
+We will also use $\ell|T|\le n\ell10201\le14n<2^{114}$.
+
+\newpage
+\hd{04\quad /\quad TWO LINEAR MAPS}{Obtaining a dense set of differences}
+A uniformly chosen linear map $L:F^n\to F^k$ sends two distinct vectors to the same value with probability $1/Q$, where $Q=101^k$. For a nonzero difference, fix the images of every basis vector except one with nonzero coefficient. Exactly one choice for that last image gives zero. Lean uses the equivalent counting bound.
+
+\sub{First map}
+We take the least $k$ with $Q>8b$, so $Q\le808b$. Each of $U,V,P$ together with $\Delta$ determines the original word, since $2$ is invertible. For example, $P$ and $\Delta$ recover $U=(P+\Delta)/2$ and $V=(P-\Delta)/2$. Thus $b\le |Y(T)|$ for $Y=U,V,P$. For a fixed $x\in T$ discard it if another word of the same difference has the same $LU$ value. The probability is at most $b/Q\le1/8$.
+
+Also discard $x$ if for any $Y=U,V,P$ the number of distinct labels $y\in Y(T)$ with $Ly=LY(x)$ exceeds $6472|Y(T)|/Q$. For each $Y$ the expected count is at most $1+|Y(T)|/Q\le809|Y(T)|/Q$. Each of these three failure probabilities is therefore at most $1/8$. By the union bound and averaging some map keeps at least half the words.
+
+Take the largest class $S$ of retained words with the same $(LU,LV)$. The value of $LP$ is constant there too. Then $\Delta$ is injective on $S$, and
+\[
+ |T|\le2Q^2|S|,\qquad Q|Y(S)|\le6472|Y(T)|\quad(Y=U,V,P).
+\]
+The three coefficients in $C_S$ add to $5$, and $6472<2^{13}$. Hence $C_S\le C_T+65-5\ell Q$. Substitution in (3) gives
+\[
+ c\ell |S|-C_S>1000-65-c-\beta\ell(Q/b)>500,
+\]
+because $2c-5=\beta$, $\beta<1$ and $Q/b\le808<2^{10}$.
+
+\sub{Second map}
+We choose $G=F^m$ of least size $g>2|S|$, so $g\le202|S|\le256|S|$. Among maps into $G$, a fixed difference collides with another with probability at most $|S|/g$. Some map keeps at least half the differences collision-free. Apply it to both labels on the retained words. Their new differences form a set $E$ with $g\le512|E|$. For each $e\in E$ write $a_e-b_e=e$ for its labels. No image size increased. Their three images have cost at most $C_S<c\ell g-500$.
+
+\newpage
+\hd{05\quad /\quad COMPLETION}{Exact independence by translations}
+If $R\subseteq G$ is uncovered, an average translate of $E$ hits $|R||E|/g\ge |R|/512$ points of $R$. This follows by counting the pairs $(x,e)\in R\times E$ according to $x-e$. Take a translate attaining at least that average at each step. After $k$ steps at most $g(511/512)^k$ points remain. The integer comparison $2\cdot511^{512}<512^{512}$ and the estimate
+\[
+ \ell g\le8+\ell|T|<2^{115}
+\]
+show that $k=512\cdot2^{115}=2^{124}$ steps leave fewer than one point. Hence some $J\subseteq G$ with $|J|\le2^{124}$ satisfies $E+J=G$.
+
+For each $z\in G$ select $z=e+j$ and put $a(z)=a_e+j$, $b(z)=b_e$. Now $a(z)-b(z)=z$. The first and sum images grow by factors at most $|J|$ each. The second image does not grow. For $U'=a(G)$, $V'=b(G)$ and $P'=(a+b)(G)$ this gives
+\[
+ C'=2\ell |U'|+2\ell |V'|+\ell |P'|<c\ell g-500+3\cdot124<c\ell g. \tag{4}
+\]
+
+We can now define the variables for every $z\in G$. This is where covering matters. Restricting $z$ to the dense subset $E$ alone would generally leave some ordered pairs $(C,D)$ impossible.
+
+\sub{The entropy calculation}
+For independent uniform $X,Z$ in $G$, we define
+\[
+ A=X,\quad B=X+a(Z)+b(Z),\quad C=X+a(Z),\quad D=X+b(Z).
+\]
+Every fixed $Z$ gives a translation of $X$ in each position. The marginals are uniform, and $A+B=C+D$. Recover $Z$ as $C-D$ and then $X$ as $C-a(Z)$. Thus $(C,D)$ is a bijection and $I(C;D)=0$. Either $ABC$ or $ABD$ gives the missing variable by the additive relation. Consequently $H(CD)=H(ABC)=H(ABD)=H(ABCD)=2\ell g>0$.
+
+Each of $AB,AC,AD,BC,BD$ is determined by its first entry and a label from $P',U',V',V',U'$ respectively. Their entropies sum to at most $5\ell g+C'$, by the entropy bound for a finite support. Expanding the mutual informations yields
+\[
+ \V\ge 2\ell g+6\ell g-(5\ell g+C')> (3-c)\ell g=\alpha H(ABCD)
+\]
+by (4). This proves the theorem. \done
+
+\newpage
+\hd{06\quad /\quad VERIFICATION}{What can be checked independently}
+\sub{Lean proof}
+The standalone source imports Mathlib v4.24.0. The sample space is uniform. If it has $N$ outcomes and $f$ takes value $y$ on $n_y$ outcomes, the definition in the file gives
+\[
+ \frac1N\sum_{\omega}\ln\frac{N}{n_{f(\omega)}}
+ =\sum_{y:n_y>0}\frac{n_y}{N}\ln\frac{N}{n_y}.
+\]
+This is Shannon entropy in nats. Dividing by $\ln 2$ gives bits and preserves the score. The definition of \file{mult} counts each fibre, and the theorem states the multiplicities and bijection explicitly. It also checks the sign and the strictly positive denominator. The proof uses the standard Lean axioms for propositional extensionality, classical choice and quotient soundness. The Python generator and the independent checker are outside the trusted argument.
+
+\sub{Independent integer check}
+For each positive integer $x$ put $e=\lfloor\ell x\rfloor$ and $y=x/2^e$. Compute $\ln x=e\ln2+\ln y$. For $1\le y\le2$, set $z=(y-1)/(y+1)$. Integrating the geometric series gives $\ln y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$. After 48 terms the tail is at most
+\[
+ \frac{2(1/3)^{97}}{97(1-1/9)}=\frac{9}{4\cdot97\cdot3^{97}}<10^{-36}.
+\]
+Floor each scaled term at scale $10^{36}$, then add $49(e+1)$ units for an upper bound. The script \file{audit.py} combines the endpoints with the correct signs and verifies (1) for every positive weight using only integers. Mutations test the normalization, the positions of weights and an excessive threshold. Failure of a particular certificate cannot establish optimality.
+
+\sub{Related work and attribution}
+We build on the common shift and conditional hashing methods. S{\o}ren Riis reports $0.097387436922$ in \href{https://doi.org/10.5281/zenodo.23662511}{\emph{An almost-entropic Ingleton score below $-0.09738$}} (2026), with the opposite sign convention. G\"okhan Mergen reports a lower bound above $0.09812824645877887078$ in \href{https://www.gokhanmergen.com/agentic-information-theory/papers/ingleton-score-four-variable.html}{\emph{Finite-Field Conditional Parity Hashing and Improved Bounds on the Four-Variable Ingleton Score}} (2026). Our proof uses neither numerical result. We claim no priority for the underlying techniques.
+
+\sub{Research disclosure}
+Singularitree directed this project. We used OpenAI assistance to develop the argument, formalize it in Lean, run the checks and draft the paper. A separate AI review reported successful checks. Human peer review is pending.
+
+\end{document}

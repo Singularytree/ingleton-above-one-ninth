@@ -1,0 +1,48 @@
+Linux x86_64 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+available CPUs 9
+$ lean --version (in proof)
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+exit=0 wall_s=0.199 user_s=0.076 sys_s=0.110 peak_rss_KiB=77596
+$ lean -j4 -o IngletonStrong.olean IngletonStrong.lean (in proof)
+Try this:
+  abel_nf
+Try this:
+  abel_nf
+'IngletonScore.ingleton_gt_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IngletonScore.finite_random_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+IngletonStrong.lean:640:0: warning: automatically included section variable(s) unused in theorem `Advance.maxfiber`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+IngletonStrong.lean:683:0: warning: automatically included section variable(s) unused in theorem `Advance.sliceSmall`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+IngletonStrong.lean:1064:0: warning: automatically included section variable(s) unused in theorem `Advance.fill`:
+  [Nonempty I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Try this:
+  abel_nf
+Try this:
+  abel_nf
+IngletonStrong.lean:1217:0: warning: automatically included section variable(s) unused in theorem `Advance.finishMap`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+IngletonStrong.lean:1377:12: warning: exponent 10201 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'Advance.finite_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Advance.at_one_ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 wall_s=268.853 user_s=383.044 sys_s=32.100 peak_rss_KiB=5912432
+$ lean --run Replay.lean (in proof)
+PASS kernel replay of Advance.finite_strong (module contains 2526 declarations)
+exit=0 wall_s=336.350 user_s=217.762 sys_s=35.292 peak_rss_KiB=2617120

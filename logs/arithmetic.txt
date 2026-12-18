@@ -1,0 +1,14 @@
+Linux x86_64 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+available CPUs 9
+$ python3 -B checks/audit.py (in .)
+Read 10201 cells. Positive cells 3031
+Total, cap, q and r sums 99999999999999999999999999999999999999998460 100000000000000000000000000000000000000000101 100000000000000000000000000000000000000000059 100000000000000000000000000000000000000000055
+Minimum certified residual lower bound in units of 1/10^56 and its indices (855228673427775961300288648562180737, 0, 0)
+Unrounded seed entropy ratio (separate diagnostic) [0.111684432071888188717020444577023260, 0.111684432071888188717020444577078926]
+Rejected deliberately corrupted input by cell slack
+Rejected deliberately corrupted input by normalization
+Rejected deliberately corrupted input by cell slack
+Nonempty cyclic supports, orders 2 through 9, covered 1012
+PASS independent arithmetic, cover tests and negative controls
+exit=0 wall_s=4.821 user_s=4.720 sys_s=0.067 peak_rss_KiB=11464

@@ -1,0 +1,5 @@
+PASS Lean accepted the real trace, refuted its mutation and rejected the forged toy trace.
+Reject.lean:27:23: error: Tactic `decide` proved that the proposition
+  forged
+is false
+
